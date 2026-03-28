@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    text-align: center;
+    color: white;
+}
+
+.container {
+    padding: 20px;
+}
+
+h1 {
+    font-size: 3em;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px white; }
+    to { text-shadow: 0 0 20px pink; }
+}
+
+.typing {
+    font-size: 1.5em;
+    border-right: 2px solid white;
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.gallery img {
+    width: 200px;
+    border-radius: 15px;
+    margin: 10px;
+    transition: transform 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.1);
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: pink;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.cake {
+    font-size: 50px;
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Happy Birthday HER_NAME 🎂</h1>
+
+    <div class="cake">🎂✨</div>
+
+    <p class="typing" id="message"></p>
+
+    <br><br>
+    <button onclick="showSurprise()">Click for Surprise 🎁</button>
+
+    <div id="surprise" style="display:none;">
+        <h2>You're the most special person ❤️</h2>
+    </div>
+
+    <div class="gallery">
+        <img src="IMAGE_URL_1">
+        <img src="IMAGE_URL_2">
+        <img src="IMAGE_URL_3">
+    </div>
+</div>
+
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+let text = "YOUR_MESSAGE";
+let i = 0;
+
+function typingEffect() {
+    if (i < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typingEffect, 50);
+    }
+}
+
+typingEffect();
+
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+}
+</script>
+
+</body>
+</html>
